@@ -1,0 +1,22 @@
+Jun 28 10:15:01 web-server sshd[12345]: Failed password for admin from 192.168.1.100 port 52413 ssh2
+Jun 28 10:15:03 web-server sshd[12345]: Failed password for admin from 192.168.1.100 port 52414 ssh2
+Jun 28 10:15:05 web-server sshd[12345]: Failed password for admin from 192.168.1.100 port 52415 ssh2
+Jun 28 10:15:07 web-server sshd[12345]: Failed password for admin from 192.168.1.100 port 52416 ssh2
+Jun 28 10:15:09 web-server sshd[12345]: Failed password for admin from 192.168.1.100 port 52417 ssh2
+Jun 28 10:15:11 web-server sshd[12345]: Failed password for admin from 192.168.1.100 port 52418 ssh2
+Jun 28 10:15:15 web-server sshd[12345]: Accepted password for admin from 192.168.1.100 port 52419 ssh2
+Jun 28 10:20:30 web-server sshd[12400]: Accepted password for deploy from 10.0.0.50 port 48201 ssh2
+Jun 28 10:25:45 web-server sshd[12500]: Failed password for invalid user test from 203.0.113.50 port 39100 ssh2
+Jun 28 10:25:47 web-server sshd[12500]: Failed password for invalid user root from 203.0.113.50 port 39101 ssh2
+Jun 28 10:25:49 web-server sshd[12500]: Failed password for invalid user ubuntu from 203.0.113.50 port 39102 ssh2
+Jun 28 10:30:00 web-server sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/apt update
+Jun 28 10:35:00 web-server sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Jun 28 10:40:00 web-server useradd[13000]: new user: name=backdoor, UID=1001, GID=1001, home=/home/backdoor, shell=/bin/bash
+Jun 28 10:40:05 web-server sshd[13100]: Accepted password for backdoor from 198.51.100.25 port 44300 ssh2
+Jun 28 11:00:00 web-server sshd[13200]: Accepted password for deploy from 10.0.0.50 port 48500 ssh2
+Jun 28 11:15:00 web-server sudo:   deploy : TTY=pts/1 ; PWD=/var/www ; USER=root ; COMMAND=/usr/bin/tail -f /var/log/nginx/access.log
+Jun 28 11:30:00 web-server sshd[13300]: Failed password for invalid user admin from 45.33.32.156 port 55100 ssh2
+Jun 28 11:30:02 web-server sshd[13300]: Failed password for invalid user admin from 45.33.32.156 port 55101 ssh2
+Jun 28 11:30:04 web-server sshd[13300]: Failed password for invalid user admin from 45.33.32.156 port 55102 ssh2
+Jun 28 11:30:06 web-server sshd[13300]: Failed password for invalid user admin from 45.33.32.156 port 55103 ssh2
+Jun 28 11:30:08 web-server sshd[13300]: Failed password for invalid user admin from 45.33.32.156 port 55104 ssh2

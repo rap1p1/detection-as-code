@@ -1,0 +1,6 @@
+[
+  {"@timestamp":"2026-06-28T10:00:00Z","event":{"action":"Accepted password","outcome":"success","module":"auth"},"source":{"ip":"10.0.0.50","port":48201},"user":{"name":"deploy"},"host":{"name":"web-server"},"labels":{"source":"linux-auth","env":"lab"}},
+  {"@timestamp":"2026-06-28T10:00:01Z","event":{"module":"nginx"},"source":{"ip":"10.0.0.1"},"url":{"path":"/api/users"},"http":{"request":{"method":"GET"},"response":{"status_code":200}},"user_agent":{"original":"Mozilla/5.0"},"labels":{"source":"nginx","env":"lab"}},
+  {"@timestamp":"2026-06-28T10:00:02Z","event":{"code":1,"action":"process_created","module":"sysmon"},"process":{"executable":"C:\\Windows\\System32\\notepad.exe","command_line":"notepad.exe notes.txt","pid":4520,"parent":{"executable":"C:\\Windows\\explorer.exe","pid":2100}},"user":{"name":"admin"},"host":{"name":"WORKSTATION-01"},"labels":{"source":"windows-sysmon","env":"lab"}},
+  {"@timestamp":"2026-06-28T10:00:03Z","event":{"action":"allow","module":"firewall"},"source":{"ip":"10.0.0.50","port":49152},"destination":{"ip":"93.184.216.34","port":443},"network":{"transport":"tcp"},"rule":{"name":"allow-https-outbound"},"labels":{"source":"firewall","env":"lab"}}
+]

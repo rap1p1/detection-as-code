@@ -1,0 +1,35 @@
+[metadata]
+id = "det-001"
+name = "SSH Brute Force Attempt"
+description = "Detects multiple failed SSH authentication attempts from a single source IP within a short time window, indicating a potential brute force attack."
+severity = "high"
+mitre_attack = ["T1110.001"]
+mitre_tactic = ["Credential Access"]
+author = "detection-as-code-lab"
+created = "2026-06-28"
+updated = "2026-06-28"
+status = "production"
+index = ["logs-linux-auth-*"]
+log_source = "linux-auth"
+
+[rule]
+type = "eql"
+language = "eql"
+
+query = '''
+sequence by source.ip [maxspan=2m]
+  [authentication where event.outcome == "failure"] with runs=5
+'''
+
+[alert]
+risk_score = 75
+false_positives = [
+  "Automated configuration management tools with incorrect credentials",
+  "Users with forgotten passwords attempting multiple logins"
+]
+response = "Investigate the source IP. Check if the IP is known and whether the targeted account is a service account or privileged user. Consider temporary IP block if attack is ongoing."
+
+[references]
+urls = [
+  "https://attack.mitre.org/techniques/T1110/001/"
+]

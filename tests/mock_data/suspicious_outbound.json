@@ -1,0 +1,4 @@
+[
+  {"@timestamp":"2026-06-28T10:10:00Z","event":{"action":"allow","module":"firewall"},"source":{"ip":"10.0.0.100","port":60000},"destination":{"ip":"198.51.100.25","port":4444},"network":{"transport":"tcp"},"rule":{"name":"default-allow"},"labels":{"source":"firewall","env":"lab"}},
+  {"@timestamp":"2026-06-28T10:25:00Z","event":{"action":"allow","module":"firewall"},"source":{"ip":"10.0.0.200","port":61000},"destination":{"ip":"185.220.101.1","port":9001},"network":{"transport":"tcp"},"rule":{"name":"default-allow"},"labels":{"source":"firewall","env":"lab"}}
+]

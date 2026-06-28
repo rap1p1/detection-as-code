@@ -1,0 +1,37 @@
+[metadata]
+id = "det-004"
+name = "Suspicious Outbound Connection on Non-Standard Port"
+description = "Detects internal hosts establishing outbound connections on ports commonly associated with C2 channels, reverse shells, or data exfiltration (4444, 8443, 9001, 1337, 6667, 6697). These ports are rarely used in legitimate enterprise traffic."
+severity = "medium"
+mitre_attack = ["T1571"]
+mitre_tactic = ["Command and Control"]
+author = "detection-as-code-lab"
+created = "2026-06-28"
+updated = "2026-06-28"
+status = "production"
+index = ["logs-firewall-*"]
+log_source = "firewall"
+
+[rule]
+type = "eql"
+language = "eql"
+
+query = '''
+any where labels.source == "firewall"
+  and event.action == "allow"
+  and destination.port in (4444, 8443, 9001, 1337, 6667, 6697, 5555, 1234)
+  and not cidrmatch(destination.ip, "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")
+'''
+
+[alert]
+risk_score = 65
+false_positives = [
+  "Custom applications using non-standard ports for legitimate services",
+  "VPN or proxy connections on uncommon ports"
+]
+response = "Identify the internal host and the process initiating the connection. Cross-reference the destination IP against threat intelligence feeds. Check for data volume anomalies in the session."
+
+[references]
+urls = [
+  "https://attack.mitre.org/techniques/T1571/"
+]

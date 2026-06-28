@@ -1,0 +1,8 @@
+[
+  {"@timestamp":"2026-06-28T10:15:01Z","event":{"action":"Failed password","outcome":"failure","module":"auth"},"source":{"ip":"192.168.1.100","port":52413},"user":{"name":"admin"},"host":{"name":"web-server"},"labels":{"source":"linux-auth","env":"lab"}},
+  {"@timestamp":"2026-06-28T10:15:03Z","event":{"action":"Failed password","outcome":"failure","module":"auth"},"source":{"ip":"192.168.1.100","port":52414},"user":{"name":"admin"},"host":{"name":"web-server"},"labels":{"source":"linux-auth","env":"lab"}},
+  {"@timestamp":"2026-06-28T10:15:05Z","event":{"action":"Failed password","outcome":"failure","module":"auth"},"source":{"ip":"192.168.1.100","port":52415},"user":{"name":"admin"},"host":{"name":"web-server"},"labels":{"source":"linux-auth","env":"lab"}},
+  {"@timestamp":"2026-06-28T10:15:07Z","event":{"action":"Failed password","outcome":"failure","module":"auth"},"source":{"ip":"192.168.1.100","port":52416},"user":{"name":"admin"},"host":{"name":"web-server"},"labels":{"source":"linux-auth","env":"lab"}},
+  {"@timestamp":"2026-06-28T10:15:09Z","event":{"action":"Failed password","outcome":"failure","module":"auth"},"source":{"ip":"192.168.1.100","port":52417},"user":{"name":"admin"},"host":{"name":"web-server"},"labels":{"source":"linux-auth","env":"lab"}},
+  {"@timestamp":"2026-06-28T10:15:11Z","event":{"action":"Failed password","outcome":"failure","module":"auth"},"source":{"ip":"192.168.1.100","port":52418},"user":{"name":"admin"},"host":{"name":"web-server"},"labels":{"source":"linux-auth","env":"lab"}}
+]

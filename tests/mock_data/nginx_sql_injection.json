@@ -1,0 +1,5 @@
+[
+  {"@timestamp":"2026-06-28T10:05:00Z","event":{"module":"nginx"},"source":{"ip":"203.0.113.50"},"url":{"path":"/api/users?id=1%20OR%201=1"},"http":{"request":{"method":"GET"},"response":{"status_code":200}},"user_agent":{"original":"sqlmap/1.6"},"labels":{"source":"nginx","env":"lab"}},
+  {"@timestamp":"2026-06-28T10:05:01Z","event":{"module":"nginx"},"source":{"ip":"203.0.113.50"},"url":{"path":"/api/users?id=1%27%20UNION%20SELECT%20username,password%20FROM%20users--"},"http":{"request":{"method":"GET"},"response":{"status_code":500}},"user_agent":{"original":"sqlmap/1.6"},"labels":{"source":"nginx","env":"lab"}},
+  {"@timestamp":"2026-06-28T10:05:02Z","event":{"module":"nginx"},"source":{"ip":"203.0.113.50"},"url":{"path":"/api/users?id=1%20AND%20SLEEP(5)"},"http":{"request":{"method":"GET"},"response":{"status_code":200}},"user_agent":{"original":"sqlmap/1.6"},"labels":{"source":"nginx","env":"lab"}}
+]

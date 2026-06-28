@@ -1,0 +1,36 @@
+title: Suspicious User Creation Followed by Immediate Login
+id: det-sigma-002
+status: production
+level: high
+description: >
+  Detects the creation of a new local user account (useradd) followed by an immediate SSH
+  login to that account. This pattern may indicate an attacker establishing persistent
+  access after initial compromise.
+author: detection-as-code-lab
+date: 2026-06-28
+modified: 2026-06-28
+
+tags:
+  - attack.persistence
+  - attack.t1136.001
+
+logsource:
+  product: linux
+  service: auth
+
+detection:
+  selection_useradd:
+    event.action: 'user_created'
+
+  selection_login_after_creation:
+    event.action: 'Accepted'
+    event.outcome: 'success'
+
+  condition: selection_useradd or selection_login_after_creation
+
+falsepositives:
+  - Automated provisioning systems creating service accounts
+  - Onboarding workflows that create and immediately configure new user accounts
+
+references:
+  - https://attack.mitre.org/techniques/T1136/001/

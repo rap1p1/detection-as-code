@@ -1,0 +1,24 @@
+filebeat.inputs:
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/sample/linux-auth.log
+    fields:
+      log_source: linux-auth
+    fields_under_root: false
+    tags: ["linux-auth"]
+
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/sample/nginx-access.log
+    fields:
+      log_source: nginx
+    fields_under_root: false
+    tags: ["nginx"]
+
+output.logstash:
+  hosts: ["logstash:5044"]
+
+logging.level: info
+logging.to_stderr: true

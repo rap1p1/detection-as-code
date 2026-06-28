@@ -1,0 +1,37 @@
+[metadata]
+id = "det-003"
+name = "WMI Event Subscription Persistence"
+description = "Detects creation of WMI event subscriptions (EventFilter, EventConsumer, FilterToConsumerBinding) via Sysmon Event IDs 19, 20, and 21. WMI persistence allows attackers to execute arbitrary code in response to system events without leaving obvious artifacts on disk."
+severity = "critical"
+mitre_attack = ["T1546.003"]
+mitre_tactic = ["Persistence", "Privilege Escalation"]
+author = "detection-as-code-lab"
+created = "2026-06-28"
+updated = "2026-06-28"
+status = "production"
+index = ["logs-sysmon-*"]
+log_source = "sysmon"
+
+[rule]
+type = "eql"
+language = "eql"
+
+query = '''
+any where event.module == "sysmon"
+  and event.action == "wmi_event"
+  and event.code in (19, 20, 21)
+'''
+
+[alert]
+risk_score = 90
+false_positives = [
+  "Legitimate software using WMI event subscriptions for monitoring (e.g., SCCM, endpoint management agents)",
+  "System administration scripts that create temporary WMI filters"
+]
+response = "Immediately investigate the WMI subscription details. Identify the consumer action (script path, command line). Check for associated network connections or file drops. Determine if the subscription was created by a known management tool or an unauthorized process."
+
+[references]
+urls = [
+  "https://attack.mitre.org/techniques/T1546/003/",
+  "https://www.elastic.co/guide/en/siem/guide/current/persistence-via-wmi-event-subscription.html"
+]

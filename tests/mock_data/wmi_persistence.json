@@ -1,0 +1,5 @@
+[
+  {"@timestamp":"2026-06-28T10:15:00Z","event":{"code":19,"action":"wmi_event","module":"sysmon"},"user":{"name":"SYSTEM"},"event_data":{"event_type":"WmiEventFilter","name":"Updater","query":"SELECT * FROM __InstanceModificationEvent WITHIN 60 WHERE TargetInstance ISA 'Win32_PerfFormattedData_PerfOS_System'"},"host":{"name":"WORKSTATION-01"},"labels":{"source":"windows-sysmon","env":"lab"}},
+  {"@timestamp":"2026-06-28T10:15:01Z","event":{"code":20,"action":"wmi_event","module":"sysmon"},"user":{"name":"SYSTEM"},"event_data":{"event_type":"WmiEventConsumer","name":"Updater","destination":"C:\\Windows\\Temp\\updater.exe"},"host":{"name":"WORKSTATION-01"},"labels":{"source":"windows-sysmon","env":"lab"}},
+  {"@timestamp":"2026-06-28T10:15:02Z","event":{"code":21,"action":"wmi_event","module":"sysmon"},"user":{"name":"SYSTEM"},"event_data":{"event_type":"WmiBindingEvent","consumer":"Updater","filter":"Updater"},"host":{"name":"WORKSTATION-01"},"labels":{"source":"windows-sysmon","env":"lab"}}
+]

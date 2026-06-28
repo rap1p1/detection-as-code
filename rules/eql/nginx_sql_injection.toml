@@ -1,0 +1,43 @@
+[metadata]
+id = "det-002"
+name = "Nginx SQL Injection Attempt"
+description = "Detects HTTP requests containing common SQL injection patterns in the URL path, such as UNION SELECT, OR 1=1, and SLEEP-based blind injection."
+severity = "high"
+mitre_attack = ["T1190"]
+mitre_tactic = ["Initial Access"]
+author = "detection-as-code-lab"
+created = "2026-06-28"
+updated = "2026-06-28"
+status = "production"
+index = ["logs-nginx-*"]
+log_source = "nginx"
+
+[rule]
+type = "eql"
+language = "eql"
+
+query = '''
+any where labels.source == "nginx"
+  and (
+    url.path like~ "*UNION*SELECT*"
+    or url.path like~ "*OR%201=1*"
+    or url.path like~ "*AND%20SLEEP*"
+    or url.path like~ "*%27*--*"
+    or url.path like~ "*CONCAT(*"
+    or url.path like~ "*INFORMATION_SCHEMA*"
+  )
+'''
+
+[alert]
+risk_score = 80
+false_positives = [
+  "Security scanning tools performing authorized vulnerability assessments",
+  "URLs containing SQL-like keywords in legitimate query parameters"
+]
+response = "Verify the source IP and user agent. Check if the request originated from an authorized penetration test. Review application logs for successful exploitation indicators."
+
+[references]
+urls = [
+  "https://attack.mitre.org/techniques/T1190/",
+  "https://owasp.org/www-community/attacks/SQL_Injection"
+]

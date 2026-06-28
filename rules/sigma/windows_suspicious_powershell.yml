@@ -1,0 +1,64 @@
+title: Suspicious PowerShell Execution
+id: det-sigma-001
+status: production
+level: high
+description: >
+  Detects PowerShell execution with indicators of malicious intent, including encoded commands,
+  download cradles (Net.WebClient, Invoke-WebRequest), AMSI bypass attempts, and execution
+  policy bypass flags.
+author: detection-as-code-lab
+date: 2026-06-28
+modified: 2026-06-28
+
+tags:
+  - attack.execution
+  - attack.t1059.001
+
+logsource:
+  category: process_creation
+  product: windows
+
+detection:
+  selection_encoded:
+    process.executable|endswith: '\powershell.exe'
+    process.command_line|contains:
+      - '-EncodedCommand'
+      - '-enc '
+      - '-ec '
+
+  selection_download:
+    process.executable|endswith: '\powershell.exe'
+    process.command_line|contains:
+      - 'Net.WebClient'
+      - 'DownloadString'
+      - 'DownloadFile'
+      - 'Invoke-WebRequest'
+      - 'IWR '
+      - 'Start-BitsTransfer'
+      - 'Invoke-RestMethod'
+
+  selection_amsi_bypass:
+    process.executable|endswith: '\powershell.exe'
+    process.command_line|contains:
+      - 'AmsiInitFailed'
+      - 'amsi.dll'
+      - 'SetValue'
+      - 'Reflection.Assembly'
+
+  selection_policy_bypass:
+    process.executable|endswith: '\powershell.exe'
+    process.command_line|contains:
+      - '-ExecutionPolicy Bypass'
+      - '-ep bypass'
+      - '-nop'
+      - 'Set-ExecutionPolicy Unrestricted'
+
+  condition: selection_encoded or selection_download or selection_amsi_bypass or selection_policy_bypass
+
+falsepositives:
+  - Legitimate administrative scripts using encoded commands for compatibility
+  - Software deployment tools invoking PowerShell with bypass flags
+
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies

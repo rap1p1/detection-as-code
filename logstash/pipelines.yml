@@ -1,0 +1,8 @@
+- pipeline.id: sysmon
+  path.config: "/usr/share/logstash/pipeline/10-sysmon.conf"
+- pipeline.id: linux-auth
+  path.config: "/usr/share/logstash/pipeline/20-linux-auth.conf"
+- pipeline.id: nginx
+  path.config: "/usr/share/logstash/pipeline/30-nginx.conf"
+- pipeline.id: firewall
+  path.config: "/usr/share/logstash/pipeline/40-firewall.conf"
